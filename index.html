@@ -1,272 +1,126 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f3f2ef">
-  <meta name="description" content="FORM / 01 — Tumbler harian dengan desain yang dibuat untuk bergerak.">
-  <title>FORM / 01 — Everyday, considered.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--paper:#f3f2ef;--ink:#171717;--muted:#777671;--line:rgba(23,23,23,.16);--orange:#f36c2d;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}body{margin:0;color:var(--ink);font-family:var(--sans);background:var(--paper);overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E")}
-    #world{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:auto;touch-action:pan-y;outline:none}
-    .site{position:relative;z-index:2}.topbar{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
-    .brand{font-weight:800;letter-spacing:-.08em;font-size:21px}.brand span{color:var(--orange)}.nav{display:flex;gap:34px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.nav a,.text-link{color:inherit;text-decoration:none;position:relative}.nav a:after,.text-link:after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s}.nav a:hover:after,.text-link:hover:after{transform:scaleX(1)}
-    .sound{border:1px solid var(--line);background:transparent;border-radius:30px;padding:9px 13px;display:flex;gap:8px;align-items:center;font:10px var(--mono);cursor:pointer;color:var(--ink)}.sound svg{width:14px;height:14px}
-    section{position:relative;padding:clamp(80px,11vw,160px) 9vw;min-height:650px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-    .hero{min-height:calc(100svh - 76px);padding-top:80px;padding-bottom:70px;justify-content:space-between}.eyebrow{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:24px;height:1px;background:var(--orange)}
-    h1,h2,p{margin:0}h1{font-size:clamp(64px,11.6vw,172px);line-height:.83;letter-spacing:-.095em;font-weight:600;max-width:900px;margin-top:34px}h1 em{font-style:normal;color:var(--orange)}.hero-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:60px}.hero-copy{font-size:14px;line-height:1.8;color:#66645f;max-width:290px}.scroll-note{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;display:flex;gap:12px;align-items:center}.scroll-note i{width:38px;height:1px;background:var(--orange)}
-    .section-head{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end;margin-bottom:70px}.section-no{font:11px var(--mono);color:var(--orange);margin-bottom:24px}.section-title{font-size:clamp(42px,6.3vw,88px);line-height:.94;letter-spacing:-.075em;font-weight:600}.section-intro{font-size:14px;line-height:1.9;color:#66645f;max-width:330px;justify-self:end}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.feature{padding:26px 26px 20px 0;border-right:1px solid var(--line);min-height:220px}.feature:not(:first-child){padding-left:26px}.feature:last-child{border-right:0}.feature svg{width:23px;height:23px;stroke:var(--orange);stroke-width:1.5;margin-bottom:42px}.feature h3{font-size:18px;letter-spacing:-.04em;margin-bottom:10px}.feature p{font-size:12px;line-height:1.8;color:var(--muted);max-width:240px}
-    .statement{min-height:530px;background:#e9e8e4}.statement h2{font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-.08em;max-width:960px;font-weight:600}.statement h2 span{color:var(--orange)}.statement-foot{display:flex;justify-content:space-between;margin-top:70px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-    .gallery{padding-left:5vw;padding-right:5vw}.gallery .section-head{padding:0 4vw}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.swatch{min-height:300px;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.22);cursor:pointer;transition:background .3s,border-color .3s}.swatch:hover,.swatch.active{background:#e8e6e1;border-color:var(--orange)}.swatch-top{display:flex;justify-content:space-between;font:10px var(--mono);text-transform:uppercase}.swatch-dot{width:12px;height:12px;border-radius:50%;background:var(--orange)}.swatch h3{font-size:30px;letter-spacing:-.07em}.swatch p{font:10px var(--mono);color:var(--muted);margin-top:8px}
-    .spec-layout{display:grid;grid-template-columns:1fr 1fr;gap:12vw}.spec-list{border-top:1px solid var(--line)}.spec-row{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:12px}.spec-row span:first-child{color:var(--muted)}.spec-row span:last-child{font-family:var(--mono);text-align:right}
-    .quote{background:#1a1a1a;color:#f3f2ef;min-height:540px}.quote .eyebrow{color:#aaa}.quote blockquote{font-size:clamp(34px,5.4vw,70px);line-height:1.05;letter-spacing:-.065em;max-width:950px;margin:42px 0 50px}.quote blockquote mark{background:none;color:var(--orange)}.quote-by{font:10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:#aaa}
-    .cta{min-height:570px}.cta h2{font-size:clamp(54px,9vw,124px);line-height:.88;letter-spacing:-.09em;max-width:900px;margin:35px 0 48px}.cta-row{display:flex;justify-content:space-between;align-items:center}.cta-button{display:inline-flex;align-items:center;gap:40px;background:var(--orange);color:#171717;padding:18px 22px;text-decoration:none;font:11px var(--mono);text-transform:uppercase;transition:transform .3s,background .3s}.cta-button:hover{transform:translateY(-4px);background:#ff7a3e}.cta-button svg{width:17px}
-    footer{padding:30px 5vw;display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);text-transform:uppercase;color:var(--muted)}footer strong{color:var(--ink);font-weight:500}
-    .reveal{opacity:0;transform:translate3d(0,38px,0) scale(.985);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}.reveal.in{opacity:1;transform:translate3d(0,0,0) scale(1)}.delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
-    .drag-hint{position:fixed;right:22px;bottom:22px;z-index:6;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6e6b65;display:flex;align-items:center;gap:9px;pointer-events:none}.drag-hint span{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:rgba(243,242,239,.7)}
-    @media(max-width:700px){.topbar{height:64px;padding:0 6vw}.nav{display:none}section{padding:86px 7vw;min-height:auto}.hero{min-height:calc(100svh - 64px);padding-top:70px;padding-bottom:42px}h1{font-size:clamp(62px,17vw,104px);margin-top:28px}.hero-bottom{align-items:start;gap:30px;flex-direction:column}.scroll-note{align-self:flex-end}.section-head{grid-template-columns:1fr;gap:25px;margin-bottom:48px}.section-intro{justify-self:start}.feature-grid{grid-template-columns:1fr}.feature,.feature:not(:first-child){border-right:0;border-bottom:1px solid var(--line);padding:23px 0;min-height:0}.feature svg{margin-bottom:20px}.statement{min-height:440px}.statement-foot{margin-top:50px;gap:20px;flex-wrap:wrap}.gallery{padding-left:7vw;padding-right:7vw}.gallery .section-head{padding:0}.swatches{grid-template-columns:1fr}.swatch{min-height:170px}.spec-layout{grid-template-columns:1fr;gap:40px}.quote{min-height:460px}.quote blockquote{margin:35px 0}.cta{min-height:480px}.cta-row{align-items:flex-start;gap:25px;flex-direction:column}footer{padding:25px 7vw;flex-wrap:wrap}.drag-hint{bottom:12px;right:12px;font-size:8px}#world{touch-action:pan-y}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arus — Tumbler baja 900 ml</title>
+<meta name="description" content="Arus, tumbler baja tahan karat 900 ml. Putar, tarik, dan lihat produknya dalam 3D.">
+<meta name="theme-color" content="#ececec">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="preload" href="assets/models/orange.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<noscript><style>[data-r],.w i,.top{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<canvas id="world" aria-label="Botol minum 3D interaktif. Geser untuk memutar."></canvas>
-<div class="site">
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="FORM home">FORM<span>.</span></a>
-    <nav class="nav"><a href="#design">Design</a><a href="#details">Details</a><a href="#variants">Variants</a><a href="#specs">Specs</a></nav>
-    <button class="sound" id="soundToggle" aria-label="Aktifkan suara"><svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6"/></svg><span id="soundLabel">SOUND OFF</span></button>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-therm" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+</defs></svg>
 
-  <main>
-    <section class="hero" id="top">
-      <div>
-        <div class="eyebrow reveal">FORM / OBJECT 001 — DAILY CARRY</div>
-        <h1 class="reveal delay-1">Everyday,<br><em>considered.</em></h1>
-      </div>
-      <div class="hero-bottom">
-        <p class="hero-copy reveal delay-2">Sebuah botol untuk ritme harian. Siluet yang familiar, detail yang dipikirkan, dan ruang untuk bergerak.</p>
-        <div class="scroll-note reveal delay-3"><i></i> SCROLL TO EXPLORE</div>
-      </div>
-    </section>
+<header class="top">
+  <a class="logo" href="#top">arus</a>
+  <nav><a href="#fitur">Fitur</a><a href="#galeri">Warna</a><a href="#spesifikasi">Spesifikasi</a></nav>
+  <button id="mute" type="button" aria-label="Matikan suara" aria-pressed="false">
+    <svg class="on"><use href="#i-vol"/></svg><svg class="off"><use href="#i-mute"/></svg>
+  </button>
+</header>
 
-    <section id="design">
-      <div class="section-head">
-        <div><div class="section-no reveal">01 / THE FORM</div><h2 class="section-title reveal delay-1">Simple shape.<br>Clear purpose.</h2></div>
-        <p class="section-intro reveal delay-2">Bentuk yang terasa seimbang di tangan dan tetap punya karakter saat diletakkan. Bukan sekadar benda yang dibawa—ini bagian dari keseharian.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature reveal"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h10v4H7zM6 7h12v13H6zM9 10h6"/></svg><h3>Thoughtful silhouette</h3><p>Proporsi tinggi dengan handle yang menyatu dalam satu bahasa desain.</p></article>
-        <article class="feature reveal delay-1"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M7 8l-3 8h6L7 8Zm10 0-3 8h6l-3-8Z"/></svg><h3>Ready to move</h3><p>Handle samping memberi pegangan praktis untuk dibawa berpindah.</p></article>
-        <article class="feature reveal delay-2"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><h3>Made for daily use</h3><p>Detail sederhana dan tampilan bersih yang mudah masuk ke rutinitas.</p></article>
-      </div>
-    </section>
+<!-- Layer 3D: terpisah dari halaman, tetap di belakang semua konten -->
+<canvas id="stage" aria-hidden="true"></canvas>
 
-    <section class="statement" id="details">
-      <div class="eyebrow reveal">02 / LESS, BUT BETTER</div>
-      <h2 class="reveal delay-1">Keep what<br>matters. <span>Carry</span><br>what moves you.</h2>
-      <div class="statement-foot reveal delay-2"><span>Designed around everyday rituals</span><span>FORM — 2026</span></div>
-    </section>
+<main>
+<section id="top" class="s hero">
+  <div class="c">
+    <p class="lab" data-r>Tumbler baja tahan karat, 900 ml</p>
+    <h1 data-split>Dingin dari pagi sampai sore.</h1>
+    <p class="lead" data-r>Isolasi vakum dinding ganda, tutup rapat, dan pegangan yang pas di tangan. Putar botolnya sebelum memilih.</p>
+    <div class="act" data-r><a class="btn" href="#galeri">Pilih warna <svg><use href="#i-arrow"/></svg></a><span class="hint">Tarik botol untuk memutar, cubit untuk zoom</span></div>
+  </div>
+</section>
 
-    <section class="gallery" id="variants">
-      <div class="section-head">
-        <div><div class="section-no reveal">03 / THE PALETTE</div><h2 class="section-title reveal delay-1">One form.<br>Three moods.</h2></div>
-        <p class="section-intro reveal delay-2">Pilih warna untuk mengganti objek 3D. Setiap varian tetap berada dalam palet yang tenang—dengan satu aksen yang lebih berani.</p>
-      </div>
-      <div class="swatches">
-        <button class="swatch active reveal" data-model="orange"><div class="swatch-top"><span>01 / FEATURED</span><i class="swatch-dot"></i></div><div><h3>Signal Orange</h3><p>THE STATEMENT PIECE</p></div></button>
-        <button class="swatch reveal delay-1" data-model="white"><div class="swatch-top"><span>02 / NEUTRAL</span><i class="swatch-dot" style="background:#d6d5d1;border:1px solid #aaa"></i></div><div><h3>Chalk White</h3><p>QUIET BY DESIGN</p></div></button>
-        <button class="swatch reveal delay-2" data-model="blue"><div class="swatch-top"><span>03 / COOL</span><i class="swatch-dot" style="background:#a7bdc8"></i></div><div><h3>Slate Blue</h3><p>A SOFTER TONE</p></div></button>
-      </div>
-    </section>
+<section id="fitur" class="s r">
+  <div class="c">
+    <div class="rule" data-r><span>Fitur</span><span>2 / 6</span></div>
+    <h2 data-split>Dirancang untuk dibawa seharian.</h2>
+    <ul class="feat">
+      <li data-r><svg><use href="#i-therm"/></svg><div><h3>Isolasi vakum</h3><p>Es batu bertahan hingga 12 jam, minuman panas tetap hangat 6 jam.</p></div></li>
+      <li data-r><svg><use href="#i-drop"/></svg><div><h3>Tutup anti tumpah</h3><p>Tutup putar dengan penutup sedotan yang rapat saat masuk tas.</p></div></li>
+      <li data-r><svg><use href="#i-shield"/></svg><div><h3>Baja 18/8, bebas BPA</h3><p>Tidak menyerap bau, tidak mengubah rasa minuman.</p></div></li>
+      <li data-r><svg><use href="#i-leaf"/></svg><div><h3>Pakai ulang</h3><p>Satu tumbler menggantikan ratusan botol plastik sekali pakai.</p></div></li>
+    </ul>
+  </div>
+</section>
 
-    <section id="specs">
-      <div class="section-head">
-        <div><div class="section-no reveal">04 / THE OBJECT</div><h2 class="section-title reveal delay-1">Details make<br>the difference.</h2></div>
-        <p class="section-intro reveal delay-2">Informasi visual produk disusun apa adanya. Ukuran dan performa teknis final dapat disesuaikan dengan spesifikasi produksi.</p>
-      </div>
-      <div class="spec-layout">
-        <div class="spec-list reveal">
-          <div class="spec-row"><span>Object</span><span>Handled tumbler</span></div>
-          <div class="spec-row"><span>Form</span><span>Tall / tapered base</span></div>
-          <div class="spec-row"><span>Closure</span><span>Lid + straw detail</span></div>
-          <div class="spec-row"><span>Carry</span><span>Side handle</span></div>
-          <div class="spec-row"><span>Palette</span><span>Orange / White / Blue</span></div>
-        </div>
-        <div class="reveal delay-1"><div class="eyebrow">INTERACTIVE OBJECT</div><p style="font-size:clamp(24px,3.2vw,42px);line-height:1.12;letter-spacing:-.06em;margin-top:25px">Drag to rotate.<br>Scroll to follow.<br>Tap to feel the detail.</p><p style="font-size:12px;line-height:1.8;color:var(--muted);margin-top:25px;max-width:300px">Objek 3D berada di layer terpisah di belakang konten. Putar langsung dengan mouse atau sentuhan; gunakan scroll untuk melihatnya bergerak mengitari halaman.</p></div>
-      </div>
-    </section>
+<section id="keunggulan" class="s l">
+  <div class="c">
+    <div class="rule" data-r><span>Keunggulan</span><span>3 / 6</span></div>
+    <h2 class="big" data-split>Dingin 12 jam. Satu tangan. Bertahun-tahun.</h2>
+    <dl class="stats">
+      <div data-r><dt>12 jam</dt><dd>Tetap dingin</dd></div>
+      <div data-r><dt>900 ml</dt><dd>Kapasitas</dd></div>
+      <div data-r><dt>18/8</dt><dd>Baja tahan karat</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <section class="quote">
-      <div class="eyebrow reveal">05 / A DAILY COMPANION</div>
-      <blockquote class="reveal delay-1">“The best objects don't ask for attention. They earn a place in your <mark>everyday.</mark>”</blockquote>
-      <div class="quote-by reveal delay-2">A NOTE ON GOOD DESIGN — FORM STUDIO</div>
-    </section>
+<section id="galeri" class="s gal">
+  <div class="stick">
+    <div class="c">
+      <div class="rule" data-r><span>Warna</span><span>4 / 6</span></div>
+      <h2 data-split>Tiga warna, satu bentuk.</h2>
+    </div>
+    <div class="sw" data-r role="group" aria-label="Pilih warna">
+      <button type="button" data-v="orange" aria-pressed="true"><i style="background:#f28a36"></i>Oranye</button>
+      <button type="button" data-v="white" aria-pressed="false" disabled><i style="background:#f4f4f0"></i>Putih</button>
+      <button type="button" data-v="blue" aria-pressed="false" disabled><i style="background:#2b2b2b"></i>Arang</button>
+    </div>
+  </div>
+</section>
 
-    <section class="cta">
-      <div class="eyebrow reveal">06 / MAKE IT YOURS</div>
-      <h2 class="reveal delay-1">A better<br>daily <em style="color:var(--orange);font-style:normal">ritual.</em></h2>
-      <div class="cta-row reveal delay-2"><p class="hero-copy">Temukan warna yang paling terasa seperti milikmu. Putar objek 3D, lihat detailnya, lalu pilih varian.</p><a class="cta-button" href="#variants">Explore the colours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a></div>
-    </section>
-  </main>
-  <footer><strong>FORM<span style="color:var(--orange)">.</span> / OBJECT 001</strong><span>Designed for the everyday</span><span>© 2026 FORM STUDIO</span></footer>
-</div>
-<div class="drag-hint"><span>↗</span> DRAG THE OBJECT</div>
+<section id="spesifikasi" class="s r">
+  <div class="c">
+    <div class="rule" data-r><span>Spesifikasi</span><span>5 / 6</span></div>
+    <h2 data-split>Angka yang bisa Anda cek.</h2>
+    <table class="spec">
+      <tr data-r><th>Kapasitas</th><td>900 ml</td></tr>
+      <tr data-r><th>Tinggi dengan tutup</th><td>24 cm</td></tr>
+      <tr data-r><th>Diameter badan</th><td>9,5 cm</td></tr>
+      <tr data-r><th>Bahan</th><td>Baja tahan karat 18/8</td></tr>
+      <tr data-r><th>Isolasi</th><td>Vakum dinding ganda</td></tr>
+      <tr data-r><th>Tutup</th><td>Putar, sedotan dengan penutup</td></tr>
+    </table>
+  </div>
+</section>
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+<section id="testimoni" class="s l">
+  <div class="c">
+    <div class="rule" data-r><span>Testimoni</span><span>6 / 6</span></div>
+    <h2 data-split>Kata mereka yang memakainya.</h2>
+    <div class="quotes">
+      <blockquote data-r><p>Es batu jam 7 pagi, jam 5 sore masih ada. Itu saja alasannya.</p><cite>Dina, desainer</cite></blockquote>
+      <blockquote data-r><p>Masuk cup holder mobil dan tidak tumpah di tas.</p><cite>Raka, pekerja lapangan</cite></blockquote>
+      <blockquote data-r><p>Pegangannya enak. Saya bawa ke gym dan kantor setiap hari.</p><cite>Mira, pelatih kebugaran</cite></blockquote>
+    </div>
+  </div>
+</section>
 
-const canvas=document.querySelector('#world');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:innerWidth>700,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.8));
-renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
-
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
-camera.position.set(0,.15,8.7);
-scene.add(new THREE.HemisphereLight(0xffffff,0x77736d,2.15));
-const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(4,6,7);scene.add(key);
-const rim=new THREE.DirectionalLight(0xffffff,2.0);rim.position.set(-5,2,-4);scene.add(rim);
-const fill=new THREE.PointLight(0xf36c2d,15,18);fill.position.set(-3,-1,4);scene.add(fill);
-
-const productRoot=new THREE.Group();scene.add(productRoot);
-const loader=new GLTFLoader();
-const modelPaths={orange:'./assets/tumbler_orange.glb',blue:'./assets/tumbler_blue.glb',white:'./assets/tumbler_white.glb'};
-const cache={};let activeModel=null,activeVariant='orange';
-function normalizeModel(gltf){
-  const group=gltf.scene;
-  const box=new THREE.Box3().setFromObject(group),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  group.position.sub(center);
-  const scale=3.65/Math.max(size.y,size.x,size.z);
-  group.scale.setScalar(scale);
-  group.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.material){o.material= o.material.clone();o.material.roughness=Math.max(.22,o.material.roughness??.45);}}});
-  return group;
-}
-function setModel(name){
-  activeVariant=name;
-  if(cache[name]){if(activeModel)productRoot.remove(activeModel);activeModel=cache[name];productRoot.add(activeModel);return;}
-  loader.load(modelPaths[name],g=>{
-    const model=normalizeModel(g);cache[name]=model;
-    if(activeModel)productRoot.remove(activeModel);
-    activeModel=model;productRoot.add(model);
-  },undefined,err=>console.warn('Model could not be loaded:',name,err));
-}
-setModel('orange');
-
-// Small ambient 3D cast: rings, droplets and softly drifting beads.
-const ambient=new THREE.Group();scene.add(ambient);
-const ringMat=new THREE.MeshStandardMaterial({color:0xaaa8a2,metalness:.72,roughness:.28});
-for(let i=0;i<3;i++){
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.48+i*.13,.012,8,72),ringMat);
-  ring.position.set((i-1)*2.5,(i%2?1.55:-1.5),-1.3-i*.4);
-  ring.rotation.set(.5+i*.3,.2+i*.55,.35);ambient.add(ring);
-}
-const beadMat=new THREE.MeshPhysicalMaterial({color:0xf5f4f0,metalness:.12,roughness:.08,transmission:.5,thickness:.5,transparent:true,opacity:.85});
-const beads=[];
-const count=innerWidth<700?7:13;
-for(let i=0;i<count;i++){
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(.055+(i%3)*.025,16,12),beadMat);
-  mesh.position.set(Math.sin(i*9.1)*4.3,Math.cos(i*4.3)*2.8,-.8-(i%4)*.45);
-  ambient.add(mesh);beads.push({mesh,phase:i*.77,speed:.25+(i%4)*.08});
-}
-const controls=new OrbitControls(camera,canvas);
-controls.enableDamping=true;controls.dampingFactor=.055;controls.enablePan=false;
-controls.minDistance=6.2;controls.maxDistance=10.5;controls.rotateSpeed=.52;
-controls.minPolarAngle=.75;controls.maxPolarAngle=2.35;
-controls.target.set(0,0,0);
-let scrollTarget=0,scrollSmooth=0,dragVelocity=0,lastPointerX=0,isDragging=false;
-const clock=new THREE.Clock();
-function onScroll(){scrollTarget=window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}
-window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-canvas.addEventListener('pointerdown',e=>{isDragging=true;lastPointerX=e.clientX;});
-canvas.addEventListener('pointermove',e=>{if(isDragging){const dx=e.clientX-lastPointerX;dragVelocity=THREE.MathUtils.lerp(dragVelocity,Math.abs(dx)*.018,.35);lastPointerX=e.clientX;}});
-window.addEventListener('pointerup',()=>{isDragging=false;});
-canvas.addEventListener('click',()=>popSound());
-
-let audioCtx=null,master=null,muted=true,windOsc=null,windGain=null;
-function initAudio(){
-  if(audioCtx)return;
-  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  master=audioCtx.createGain();master.gain.value=muted?0:.22;master.connect(audioCtx.destination);
-  windOsc=audioCtx.createOscillator();windOsc.type='sawtooth';windOsc.frequency.value=95;
-  const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=420;
-  windGain=audioCtx.createGain();windGain.gain.value=0;
-  windOsc.connect(filter);filter.connect(windGain);windGain.connect(master);windOsc.start();
-}
-function popSound(){
-  if(!audioCtx)initAudio();if(audioCtx.state==='suspended')audioCtx.resume();
-  if(muted)return;
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(540,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(210,audioCtx.currentTime+.11);
-  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.24,audioCtx.currentTime+.012);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.14);
-  osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+.15);
-}
-function audioDrag(v){
-  if(!audioCtx||muted||!windGain)return;
-  const t=audioCtx.currentTime;windOsc.frequency.setTargetAtTime(85+Math.min(v,1)*170,t,.05);
-  windGain.gain.setTargetAtTime(Math.min(.055,v*.07),t,.07);
-}
-const soundButton=document.querySelector('#soundToggle');
-soundButton.addEventListener('click',()=>{
-  initAudio();audioCtx.resume();muted=!muted;master.gain.setTargetAtTime(muted?0:.22,audioCtx.currentTime,.04);
-  document.querySelector('#soundLabel').textContent=muted?'SOUND OFF':'SOUND ON';
-  document.querySelector('#soundIcon').innerHTML=muted?'<path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/>':'<path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6"/>';
-  if(!muted)popSound();
-});
-document.querySelectorAll('.swatch').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.swatch').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  setModel(btn.dataset.model);popSound();
-}));
-
-// Scroll reveals repeat whenever a section re-enters the viewport.
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('in');}
-  else{entry.target.classList.remove('in');}
-}),{threshold:.13,rootMargin:'0px 0px -5% 0px'});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-let previous=0;
-function animate(){
-  requestAnimationFrame(animate);
-  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);
-  scrollSmooth=THREE.MathUtils.damp(scrollSmooth,scrollTarget,2.1,dt);
-  const mobile=innerWidth<700;
-  const x=Math.sin(scrollSmooth*Math.PI*2)* (mobile?1.05:1.9);
-  const y=THREE.MathUtils.lerp(1.35,-1.3,scrollSmooth)+Math.sin(t*.65)*.12;
-  productRoot.position.x=THREE.MathUtils.damp(productRoot.position.x,x,2.0,dt);
-  productRoot.position.y=THREE.MathUtils.damp(productRoot.position.y,y,2.0,dt);
-  productRoot.position.z=-.35+Math.sin(scrollSmooth*Math.PI*4)*.45;
-  if(activeModel){
-    activeModel.rotation.y+=.0018+Math.sin(t*.35)*.0008;
-    activeModel.rotation.x=THREE.MathUtils.damp(activeModel.rotation.x,Math.sin(scrollSmooth*Math.PI*2)*.12,2,dt);
-    const s=1+Math.sin(t*1.1)*.012;activeModel.scale.setScalar(activeModel.scale.x); // normalized model scale retained
-    activeModel.position.y=Math.sin(t*.85)*.045;
-  }
-  ambient.rotation.y=THREE.MathUtils.damp(ambient.rotation.y,scrollSmooth*.8,1.5,dt);
-  ambient.rotation.x=Math.sin(t*.18)*.035;
-  beads.forEach(b=>{b.mesh.position.y+=Math.sin(t*b.speed+b.phase)*.0009;b.mesh.rotation.x=t*.12+b.phase;});
-  controls.update();
-  dragVelocity=THREE.MathUtils.damp(dragVelocity,0,3.2,dt);audioDrag(dragVelocity);
-  renderer.render(scene,camera);
-}
-animate();
-window.addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.8));renderer.setSize(innerWidth,innerHeight);
-});
-</script>
+<section id="pesan" class="s cta">
+  <div class="c">
+    <h2 class="big" data-split>Bawa arus ke mana saja.</h2>
+    <p class="lead" data-r>Pilih warna, lalu pesan. Pengiriman ke seluruh Indonesia.</p>
+    <a class="btn" href="#" data-r>Pesan sekarang <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><span>arus</span><span>Tumbler baja 900 ml</span><span>2026</span></footer>
+<script type="module" src="main.js"></script>
 </body>
 </html>
